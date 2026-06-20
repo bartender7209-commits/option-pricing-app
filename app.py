@@ -87,7 +87,7 @@ else:
     c3.metric("시간가치", f"{result['time_value']:.4f}")
     c4.metric("손익분기점", f"{result['breakeven']:.4f}")
 
-    tab1, tab2, tab3, tab4 = st.tabs(["가격 계산", "Greeks", "손익 분석", "변동성 시나리오"])
+    tab1, tab2, tab3, tab4 = st.tabs(["가격 계산", "Greeks", "손익 분석", "변동성 시나리오", "이론 설명"])
 
     with tab1:
         st.subheader("기본 계산 결과")
@@ -212,3 +212,28 @@ else:
             title="만기와 변동성에 따른 옵션 가격 변화"
         )
         st.plotly_chart(fig_scenario, use_container_width=True)
+    with tab5:
+        st.subheader("Black-Scholes 모형 설명")
+
+        st.markdown("""
+        Black-Scholes 모형은 유럽형 옵션의 이론가격을 계산하는 대표적인 옵션 가격결정 모형이다.
+
+        ### 주요 입력 변수
+        - S: 현재 주가
+        - K: 행사가격
+        - T: 만기까지 남은 기간
+        - r: 무위험이자율
+        - σ: 기초자산의 변동성
+        - q: 배당수익률
+
+        ### Greeks 해석
+        - Delta: 기초자산 가격이 1만큼 변할 때 옵션가격이 얼마나 변하는지 나타낸다.
+        - Gamma: Delta가 얼마나 빠르게 변하는지 나타낸다.
+        - Vega: 변동성이 변할 때 옵션가격이 얼마나 민감하게 반응하는지 나타낸다.
+        - Theta: 시간이 지날수록 옵션가치가 얼마나 감소하는지 나타낸다.
+        - Rho: 금리 변화에 따른 옵션가격의 민감도를 나타낸다.
+
+        ### 해석 포인트
+        옵션 가격은 단순히 현재 주가와 행사가격만으로 결정되지 않는다.  
+        만기, 금리, 변동성, 배당수익률이 함께 작용하며, 특히 변동성은 옵션의 시간가치에 큰 영향을 준다.
+        """)
